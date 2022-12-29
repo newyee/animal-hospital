@@ -22,7 +22,7 @@ $ composer create-project laravel/laravel reservation-system
 
 ```
 $ cd reservation-system
-$ mkdir -p docker
+$ mkdir docker
 $ cd docker
 ```
 docker/devディレクトリをファイルごとdockerディレクトリに設置し、``.env``ファイルを作成する
