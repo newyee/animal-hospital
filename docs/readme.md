@@ -27,6 +27,7 @@ $ cd docker
 ```
 docker/devディレクトリをファイルごとdockerディレクトリに設置し、``.env``ファイルを作成する
 ```
+$ cd dev
 $ cp .env.example .env
 ```
 
