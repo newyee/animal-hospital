@@ -1,16 +1,7 @@
 <script setup lang="ts">
-    import { useHead } from '@vueuse/head'
-    import { APP_TITLE } from '@/config'
-
-    const pageTitle = 'Home'
-
-    useHead({
-        title: pageTitle,
-        titleTemplate: (title) => `${title} | ${APP_TITLE}`,
-        meta: [{ name: 'description', content: `${pageTitle} Page` }],
-    })
+    import { Home } from '@/features/home'
 </script>
 
 <template>
-    <h2>{{ pageTitle }}</h2>
+    <Home />
 </template>
