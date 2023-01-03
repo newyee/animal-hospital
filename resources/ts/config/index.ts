@@ -1,1 +1,1 @@
-export const APP_TITLE = 'APP TITLE' as string;
+export const APP_TITLE = 'APP TITLE' as string

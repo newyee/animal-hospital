@@ -18,22 +18,20 @@
                 class="daisy-sticky top-0 z-30 flex h-16 w-full justify-center bg-opacity-90 backdrop-blur transition-all duration-100 bg-base-100 text-base-content shadow-sm"
             >
                 <nav class="daisy-navbar w-full">
-                    <div class="flex-none">
+                    <div class="daisy-navbar-start">
                         <label
                             for="app-drawer-sidemenu"
                             class="daisy-btn daisy-btn-square daisy-btn-ghost lg:hidden"
                         >
                             <MenuIcon />
                         </label>
-                    </div>
-                    <div class="flex-1">
                         <router-link
                             to="/"
                             class="daisy-btn daisy-btn-ghost normal-case text-xl lg:hidden"
                             >{{ APP_TITLE }}</router-link
                         >
                     </div>
-                    <div class="flex-0">
+                    <div class="daisy-navbar-end">
                         <div
                             title="Change Language"
                             class="daisy-dropdown daisy-dropdown-end"
