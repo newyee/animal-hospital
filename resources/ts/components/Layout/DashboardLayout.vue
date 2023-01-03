@@ -3,6 +3,7 @@
     import AccountIcon from 'vue-material-design-icons/Account.vue'
     import ChevronDownIcon from 'vue-material-design-icons/ChevronDown.vue'
     import LogoutIcon from 'vue-material-design-icons/Logout.vue'
+    import { APP_TITLE } from '@/config'
 </script>
 
 <template>
@@ -29,7 +30,7 @@
                         <router-link
                             to="/"
                             class="daisy-btn daisy-btn-ghost normal-case text-xl lg:hidden"
-                            >Title</router-link
+                            >{{ APP_TITLE }}</router-link
                         >
                     </div>
                     <div class="flex-0">
@@ -83,7 +84,7 @@
                         <div
                             class="font-title inline-flex text-lg transition-all duration-200 md:text-3xl"
                         >
-                            Title
+                            {{ APP_TITLE }}
                         </div>
                     </router-link>
                 </div>
