@@ -11,12 +11,12 @@ export default createRouter({
         {
             path: '/about',
             component: () => import('@/pages/About.vue'),
-            meta: { layout: 'DashboardLayout' },
+            meta: { layout: 'Dashboard' },
         },
         {
             path: '/contact',
             component: () => import('@/pages/Contact.vue'),
-            meta: { layout: 'DashboardLayout' },
+            meta: { layout: 'Dashboard' },
         },
     ],
 })

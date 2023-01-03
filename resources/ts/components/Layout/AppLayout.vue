@@ -12,7 +12,9 @@
             try {
                 const component =
                     metaLayout &&
-                    (await import(/* @vite-ignore */ `./${metaLayout}.vue`))
+                    (await import(
+                        /* @vite-ignore */ `./${metaLayout}Layout.vue`
+                    ))
                 layout.value = markRaw(component?.default || DefaultLayout)
             } catch (e) {
                 layout.value = markRaw(DefaultLayout)
