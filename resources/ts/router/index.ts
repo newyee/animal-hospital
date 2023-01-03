@@ -9,6 +9,16 @@ export default createRouter({
             component: Home,
         },
         {
+            path: '/login',
+            component: () => import('@/pages/Login.vue'),
+            meta: { layout: 'Auth' },
+        },
+        {
+            path: '/register',
+            component: () => import('@/pages/Register.vue'),
+            meta: { layout: 'Auth' },
+        },
+        {
             path: '/about',
             component: () => import('@/pages/About.vue'),
             meta: { layout: 'Dashboard' },
