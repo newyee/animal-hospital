@@ -1,9 +1,19 @@
 <script setup lang="ts">
+    import { inject } from 'vue'
+    import { useRouter } from 'vue-router'
     import MenuIcon from 'vue-material-design-icons/Menu.vue'
     import AccountIcon from 'vue-material-design-icons/Account.vue'
     import ChevronDownIcon from 'vue-material-design-icons/ChevronDown.vue'
     import LogoutIcon from 'vue-material-design-icons/Logout.vue'
     import { APP_TITLE } from '@/config'
+
+    const { logout } = inject('auth')
+    const router = useRouter()
+
+    async function onLogout() {
+        await logout()
+        router.push('/login')
+    }
 </script>
 
 <template>
@@ -51,7 +61,7 @@
                                     tabindex="0"
                                 >
                                     <li>
-                                        <button class="flex">
+                                        <button class="flex" @click.prevent="onLogout">
                                             <LogoutIcon />
                                             <span
                                                 class="flex flex-1 justify-between"

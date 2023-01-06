@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use Illuminate\View\View;
 
-class FrontendController extends Controller
+final class FrontendController extends Controller
 {
     public function app(): View
     {

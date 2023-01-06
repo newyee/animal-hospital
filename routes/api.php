@@ -1,6 +1,10 @@
 <?php
 
-use Illuminate\Http\Request;
+declare(strict_types=1);
+
+use App\Http\Controllers\Api\Auth\LoginController;
+use App\Http\Controllers\Api\Auth\LogoutController;
+use App\Http\Controllers\Api\Auth\MeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,6 +18,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::post('/login', [LoginController::class, 'handle'])->name('login');
+Route::get('/me', [MeController::class, 'handle'])->name('me');
+
+Route::middleware('auth:api')->group(function () {
+    Route::delete('/logout', [LogoutController::class, 'handle'])->name('logout');
 });
