@@ -1,7 +1,8 @@
 <script setup lang="ts">
-    import { inject, reactive } from 'vue'
+    import { reactive } from 'vue'
     import { useRouter } from 'vue-router'
     import { useHead } from '@vueuse/head'
+    import useAuth from '@/hooks/useAuth.ts'
     import { APP_TITLE } from '@/config'
     import { LOGIN_TITLE } from '../config'
     import { LoginForm } from '@/types'
@@ -17,7 +18,7 @@
         form: { email: '', password: '' },
         errors: {},
     })
-    const { login } = inject('auth')
+    const { login } = useAuth()
     useHead({
         title: LOGIN_TITLE,
         titleTemplate: (title) => `${title} | ${APP_TITLE}`,

@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '@/pages/Home.vue'
-import useAuth from '@/hooks/useAuth';
+import useAuth from '@/hooks/useAuth'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -38,13 +38,27 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to, _, next) => {
-    const isAuth = await useAuth().isLoggedIn();
-    if (to.matched.some((record) => record.meta.requiresAuth != undefined && record.meta.requiresAuth) && !isAuth) {
-      next({ path: '/login' });
-    } else if (to.matched.some((record) => record.meta.requiresAuth != undefined && !record.meta.requiresAuth) && isAuth) {
-      next({ path: '/mypage' });
+    const isAuth = await useAuth().isLoggedIn()
+    if (
+        to.matched.some(
+            (record) =>
+                record.meta.requiresAuth != undefined &&
+                record.meta.requiresAuth
+        ) &&
+        !isAuth
+    ) {
+        next({ path: '/login' })
+    } else if (
+        to.matched.some(
+            (record) =>
+                record.meta.requiresAuth != undefined &&
+                !record.meta.requiresAuth
+        ) &&
+        isAuth
+    ) {
+        next({ path: '/mypage' })
     } else {
-      next();
+        next()
     }
 })
-export default router;
+export default router

@@ -4,7 +4,7 @@
     import { User } from '@/types'
 
     const props = defineProps<{
-      user: User|undefined
+        user: User | undefined
     }>()
 </script>
 
@@ -21,10 +21,16 @@
                 >
             </div>
             <div class="daisy-navbar-end gap-2">
-                <router-link v-if="!props.user" to="/login" class="daisy-btn daisy-btn-outline"
+                <router-link
+                    v-if="!props.user"
+                    to="/login"
+                    class="daisy-btn daisy-btn-outline"
                     >Login</router-link
                 >
-                <router-link v-if="!props.user" to="/register" class="daisy-btn daisy-btn-warning"
+                <router-link
+                    v-if="!props.user"
+                    to="/register"
+                    class="daisy-btn daisy-btn-warning"
                     >Register</router-link
                 >
             </div>

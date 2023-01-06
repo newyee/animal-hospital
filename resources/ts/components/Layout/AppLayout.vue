@@ -8,7 +8,7 @@
     const route = useRoute()
 
     const props = defineProps<{
-      user: User|undefined
+        user: User | undefined
     }>()
 
     watch(

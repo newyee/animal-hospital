@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { Mypage } from '@/features/misc'
+    import { Mypage } from '@/features/mypage'
 </script>
 
 <template>
