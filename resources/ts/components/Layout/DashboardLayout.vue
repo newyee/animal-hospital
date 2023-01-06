@@ -12,9 +12,7 @@
 
     async function onLogout() {
         await logout()
-        console.log('logout')
         router.push('/login')
-        console.log('to login')
     }
 </script>
 
