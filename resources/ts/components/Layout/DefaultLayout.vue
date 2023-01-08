@@ -1,6 +1,11 @@
 <script setup lang="ts">
     import GithubIcon from 'vue-material-design-icons/Github.vue'
     import { APP_TITLE } from '@/config'
+    import { User } from '@/types'
+
+    const props = defineProps<{
+        user: User | undefined
+    }>()
 </script>
 
 <template>
@@ -16,10 +21,16 @@
                 >
             </div>
             <div class="daisy-navbar-end gap-2">
-                <router-link to="/login" class="daisy-btn daisy-btn-outline"
+                <router-link
+                    v-if="!props.user"
+                    to="/login"
+                    class="daisy-btn daisy-btn-outline"
                     >Login</router-link
                 >
-                <router-link to="/register" class="daisy-btn daisy-btn-warning"
+                <router-link
+                    v-if="!props.user"
+                    to="/register"
+                    class="daisy-btn daisy-btn-warning"
                     >Register</router-link
                 >
             </div>

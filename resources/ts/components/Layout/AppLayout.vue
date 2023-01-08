@@ -2,9 +2,14 @@
     import DefaultLayout from './DefaultLayout.vue'
     import { markRaw, ref, watch } from 'vue'
     import { useRoute } from 'vue-router'
+    import { User } from '@/types'
 
     const layout = ref()
     const route = useRoute()
+
+    const props = defineProps<{
+        user: User | undefined
+    }>()
 
     watch(
         () => route.meta?.layout as string | undefined,
@@ -25,5 +30,5 @@
 </script>
 
 <template>
-    <component :is="layout"> <router-view /> </component>
+    <component :is="layout" :user="props.user"> <router-view /> </component>
 </template>
