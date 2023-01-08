@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Requests\Api\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\FailedValidationTrait;
 
 final class LoginRequest extends FormRequest
 {
+    use FailedValidationTrait;
+
     /**
      * Get the validation rules that apply to the request.
      *
