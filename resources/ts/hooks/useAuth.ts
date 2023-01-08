@@ -1,5 +1,5 @@
 import { reactive } from 'vue'
-import { createGlobalState, useStorage } from '@vueuse/core'
+import { createGlobalState } from '@vueuse/core'
 import { useAxios } from '@vueuse/integrations/useAxios'
 import { TOKEN_STORE_NAME } from '@/config'
 import axios, { AxiosError } from '@/libs/axios'
@@ -18,7 +18,7 @@ const useAuth = createGlobalState(() => {
             return true
         }
 
-        const response = await useAxios('/me', axios)
+        const response = await useAxios<User>('/me', axios)
         state.isFinished = response?.isFinished?.value
         if (!!response?.data?.value) {
             state.user = response?.data?.value
@@ -60,6 +60,7 @@ const useAuth = createGlobalState(() => {
 
     return {
         state,
+        me,
         login,
         logout,
         isLoggedIn,
