@@ -7,16 +7,24 @@
     import { LOGIN_TITLE } from '../config'
     import { LoginForm } from '@/types'
     import { AxiosError } from '@/libs/axios'
+    import {
+        FormButton,
+        FormError,
+        FormLabel,
+        FormInput,
+    } from '@/components/Form'
 
     interface LoginState {
         form: LoginForm
         errors: { [k: string]: string }
+        isLoading: boolean
     }
 
     const router = useRouter()
     const state = reactive<LoginState>({
         form: { email: '', password: '' },
         errors: {},
+        isLoading: false,
     })
     const { login } = useAuth()
     useHead({
@@ -27,7 +35,9 @@
 
     async function onSubmit() {
         state.errors = {}
+        state.isLoading = true
         const error: AxiosError = await login(state.form)
+        state.isLoading = false
         if (error) {
             state.errors = error.response.data.errors
             return
@@ -39,44 +49,27 @@
 <template>
     <div class="w-96 daisy-card bg-base-100 mx-auto">
         <form method="POST" class="daisy-card-body" @submit.prevent="onSubmit">
-            <label for="email" class="daisy-label">
-                <span class="daisy-label-text">E-Mail</span>
-            </label>
-            <input
+            <FormLabel for="email">E-Mail</FormLabel>
+            <FormInput
                 v-model="state.form.email"
-                type="text"
+                type="email"
                 placeholder="user@example.com"
-                class="daisy-input daisy-input-bordered w-full"
-                :class="{ 'daisy-input-error': !!state.errors?.email }"
+                :has-error="!!state.errors?.email"
             />
-            <p v-if="!!state.errors?.email" class="text-red-500 text-xs mt-1">
-                {{ state.errors?.email[0] }}
-            </p>
+            <FormError :message="state.errors?.email" />
 
-            <label for="password" class="daisy-label">
-                <span class="daisy-label-text">Password</span>
-            </label>
-            <input
+            <FormLabel for="password">Password</FormLabel>
+            <FormInput
                 v-model="state.form.password"
                 type="password"
-                class="daisy-input daisy-input-bordered w-full"
-                :class="{ 'daisy-input-error': !!state.errors?.password }"
+                :has-error="!!state.errors?.email"
             />
-            <p
-                v-if="!!state.errors?.password"
-                class="text-red-500 text-xs mt-1"
-            >
-                {{ state.errors?.password[0] }}
-            </p>
+            <FormError :message="state.errors?.password" />
 
             <div class="mt-6">
-                <button
-                    type="submit"
-                    class="daisy-btn w-full"
-                    x-bind="submitLoading"
-                >
+                <FormButton type="submit" :is-loading="state.isLoading">
                     Login
-                </button>
+                </FormButton>
             </div>
             <div class="daisy-divider my-0" />
             <router-link to="/register" class="daisy-btn daisy-btn-outline">
