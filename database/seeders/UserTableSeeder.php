@@ -14,7 +14,7 @@ final class UserTableSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
+    public function run(): void
     {
         if (! App::isProduction()) {
             \App\Models\User::factory(10)->create();

@@ -10,10 +10,10 @@ use Illuminate\Http\Response;
 
 trait FailedValidationTrait
 {
-    protected function failedValidation(Validator $validator)
+    protected function failedValidation(Validator $validator): void
     {
         $errors = collect($validator->errors()->keys())
-            ->mapWithKeys(fn ($key) => [$key => $validator->errors()->get($key)[0] ?? ''])
+            ->mapWithKeys(static fn ($key) => [$key => $validator->errors()->get($key)[0] ?? ''])
             ->toArray();
         $res = response()->json(['errors' => $errors], Response::HTTP_BAD_REQUEST);
         throw new HttpResponseException($res);

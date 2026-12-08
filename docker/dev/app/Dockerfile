@@ -1,5 +1,5 @@
 FROM node:18.4-alpine as node
-FROM php:8.1-fpm-alpine
+FROM php:8.4-fpm-alpine
 SHELL ["/bin/ash", "-oeux", "pipefail", "-c"]
 
 # timezone environment
@@ -12,7 +12,7 @@ ENV TZ="Asia/Tokyo" \
   COMPOSER_ALLOW_SUPERUSER=1 \
   COMPOSER_HOME=/composer
 
-COPY --from=composer:2.5.1 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer
 
 RUN apk update && apk upgrade
 RUN apk add --no-cache git icu-dev libzip-dev libpng-dev zip unzip supervisor tzdata musl musl-utils musl-locales vim bash nginx \
